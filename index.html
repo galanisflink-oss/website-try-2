@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <title>Kostabyte Login</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(135deg, #000000, #232526, #414345);
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 40px;
+      border-radius: 15px;
+      text-align: center;
+      width: 300px;
+      box-shadow: 0 0 15px rgba(255,255,255,0.2);
+    }
+    input {
+      width: 80%;
+      padding: 10px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 8px;
+      outline: none;
+      font-size: 16px;
+      text-align: center;
+    }
+    button {
+      padding: 10px 20px;
+      background-color: #00ffcc;
+      color: black;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      margin-top: 10px;
+      transition: 0.2s;
+    }
+    button:hover {
+      background-color: #00e0b0;
+    }
+    .message {
+      margin-top: 20px;
+      font-size: 18px;
+      color: #00ffcc;
+    }
+    .switch {
+      margin-top: 15px;
+      font-size: 14px;
+      color: #aaa;
+      cursor: pointer;
+    }
+    .switch:hover {
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2 id="formTitle">Εγγραφή</h2>
+    <input id="username" placeholder="Όνομα χρήστη">
+    <input id="password" type="password" placeholder="Κωδικός">
+    <button onclick="handleAction()">Εγγραφή</button>
+    <div class="switch" onclick="toggleForm()">Έχεις ήδη λογαριασμό; Σύνδεση</div>
+    <div class="message" id="message"></div>
+  </div>
+
+  <script>
+    let isLogin = false;
+
+    function toggleForm() {
+      isLogin = !isLogin;
+      document.getElementById('formTitle').textContent = isLogin ? 'Σύνδεση' : 'Εγγραφή';
+      document.querySelector('button').textContent = isLogin ? 'Σύνδεση' : 'Εγγραφή';
+      document.querySelector('.switch').textContent = isLogin
+        ? 'Δεν έχεις λογαριασμό; Εγγραφή'
+        : 'Έχεις ήδη λογαριασμό; Σύνδεση';
+      document.getElementById('message').textContent = '';
+    }
+
+    function handleAction() {
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value.trim();
+      const message = document.getElementById('message');
+
+      if (!username || !password) {
+        message.textContent = 'Συμπλήρωσε όλα τα πεδία!';
+        return;
+      }
+
+      if (isLogin) {
+        const storedUser = localStorage.getItem(username);
+        if (storedUser && storedUser === password) {
+          message.textContent = `👋 Καλώς ήρθες ξανά, ${username}!`;
+        } else {
+          message.textContent = 'Λάθος στοιχεία!';
+        }
+      } else {
+        localStorage.setItem(username, password);
+        message.textContent = `✅ Καλώς όρισες, ${username}! Ο λογαριασμός σου δημιουργήθηκε.`;
+      }
+    }
+  </script>
+</body>
+</html>
